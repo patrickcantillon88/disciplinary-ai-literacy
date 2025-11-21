@@ -2,14 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Brain, 
-  Users, 
   Sparkles, 
-  BookOpen, 
-  GraduationCap, 
   ArrowRight, 
-  Bot, 
-  CheckCircle2,
   AlertCircle,
+  Bot,
+  CheckCircle2,
   Lightbulb
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
@@ -38,31 +35,31 @@ const Badge = ({ children, className }: { children: React.ReactNode, className?:
 const CORE_CONCEPTS = [
   {
     title: "Disciplinary Integration",
-    icon: <BookOpen className="w-6 h-6 text-teal-700" />,
+    image: "/assets/integration.png",
     description: "AI literacy isn't a generic skill. It must be embedded within specific subjects—teaching how AI impacts history, science, or math differently.",
     color: "from-teal-500/10 to-teal-600/5"
   },
   {
     title: "Student Expertise",
-    icon: <GraduationCap className="w-6 h-6 text-slate-600" />,
+    image: "/assets/expertise.png",
     description: "Knowledge matters. Experts can critique AI; novices might passively accept it. We must build foundational knowledge to enable critical AI use.",
     color: "from-slate-500/10 to-slate-600/5"
   },
   {
     title: "Collaboration vs. Automation",
-    icon: <Users className="w-6 h-6 text-orange-600" />,
+    image: "/assets/collaboration.png",
     description: "AI is a partner, not a replacement. The goal is to extend thinking, not outsource it. Students should analyze and critique, not just receive answers.",
     color: "from-orange-500/10 to-orange-600/5"
   },
   {
     title: "Role of the Teacher",
-    icon: <Sparkles className="w-6 h-6 text-indigo-600" />,
+    image: "/assets/teacher.png",
     description: "Teachers are mediators. They guide students to use AI in context, helping them navigate biases and use tools as intellectual collaborators.",
     color: "from-indigo-500/10 to-indigo-600/5"
   },
   {
     title: "Frameworks & Implementation",
-    icon: <Brain className="w-6 h-6 text-rose-600" />,
+    image: "/assets/frameworks.png",
     description: "Schools need specific frameworks that map disciplinary knowledge to AI capabilities, addressing ethics, bias, and critical thinking in every field.",
     color: "from-rose-500/10 to-rose-600/5"
   }
@@ -227,8 +224,6 @@ const InteractiveLab = () => {
   );
 };
 
-// --- Main App Component ---
-
 function App() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
@@ -293,13 +288,13 @@ function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={cn(index === 0 || index === 1 ? "lg:col-span-2" : "")}
+                className=""
               >
-                <Card className="h-full relative overflow-hidden group">
+                <Card className="h-full relative overflow-hidden group flex flex-col">
                   <div className={cn("absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500", concept.color)} />
-                  <div className="relative z-10">
-                    <div className="mb-4 p-3 bg-primary/5 rounded-lg w-fit">
-                      {concept.icon}
+                  <div className="relative z-10 flex flex-col h-full">
+                    <div className="mb-6 h-48 overflow-hidden rounded-lg bg-white/50 flex items-center justify-center p-2">
+                      <img src={concept.image} alt={concept.title} className="w-full h-full object-contain opacity-90 hover:opacity-100 transition-opacity" />
                     </div>
                     <h3 className="text-xl font-bold mb-3">{concept.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -325,6 +320,8 @@ function App() {
             </p>
           </div>
         </section>
+
+
 
         {/* Interactive Lab */}
         <section id="lab" className="scroll-mt-24">
